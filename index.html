@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>@8r9e</title>
+<meta name="description" content="nothing (@8r9e)">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="@8r9e">
+<meta property="og:description" content="nothing">
+<meta property="og:image" content="assets/preview.jpg">
+<link id="favicon" rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="in-intro">
+
+<!-- ============ ENTRANCE ============ -->
+<section id="intro" aria-label="Entrance" hidden>
+  <canvas id="introCanvas"></canvas>
+  <canvas id="introBloom" aria-hidden="true"></canvas>
+  <p class="intro-brand">@8r9e</p>
+  <div class="hint" aria-live="polite">
+    <p id="hintMain">Press and hold</p>
+    <p id="hintSub">Gather the stars</p>
+  </div>
+  <button id="skip" type="button">Skip intro</button>
+</section>
+
+<!-- ============ SITE ============ -->
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div id="site">
+  <header class="bar">
+    <button class="brand" type="button" data-go="home" aria-label="8r9e, go home">
+      <span id="brandText">@8r9e</span><i aria-hidden="true"></i>
+    </button>
+    <nav aria-label="Pages">
+      <button type="button" data-go="home" data-cursor="blink" aria-current="page">Home</button>
+      <button type="button" data-go="about" data-cursor="blink">About</button>
+    </nav>
+    <div class="tools">
+      <button id="soundBtn" type="button" aria-pressed="true">
+        <span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><span id="soundText">Sound on</span>
+      </button>
+      <button id="replayBtn" type="button">Replay<span class="long"> intro</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="view" aria-label="Home">
+      <div class="stage" id="stage">
+        <div class="living" id="living">
+          <canvas id="livingCanvas" role="img" aria-label="A painted face in the dark. Its eyes follow your light."></canvas>
+          <img id="livingStill" alt="A painted face in the dark" hidden>
+        </div>
+        <div class="title">
+          <h1 id="wordmark" aria-label="nothing"></h1>
+          <p id="tagline">There is nothing here. Look closer.</p>
+          <p class="hunt">
+            <span id="huntText">Things hidden in the dark</span>
+            <span class="pips" id="pips" aria-hidden="true"></span>
+            <b id="huntCount">0 / 5</b>
+          </p>
+        </div>
+        <div id="secrets"></div>
+      </div>
+
+      <aside class="card-wrap" id="cardWrap" aria-label="Discord profile">
+        <article class="card" id="card">
+          <div class="card-in">
+            <div class="banner" id="banner"><span>Discord</span></div>
+            <div class="avatar"><img src="assets/avatar.webp" alt="Profile picture of nothing" width="92" height="92"></div>
+
+            <div class="who">
+              <h2 id="cardName">nothing</h2>
+              <button class="handle selectable" id="handleBtn" type="button" data-copy="username" data-cursor="copy">8r9e</button>
+            </div>
+
+            <div class="block">
+              <h3>Bio</h3>
+              <canvas class="dots" id="bioDots" data-cursor="pet" role="img" aria-label="Two paw prints drawn in braille dots"></canvas>
+            </div>
+
+            <div class="block idrow">
+              <div>
+                <h3>User ID</h3>
+                <p class="selectable" id="idText">1383585538363101215</p>
+              </div>
+              <button type="button" class="mini" data-copy="id">Copy</button>
+            </div>
+
+            <a class="open" id="openWeb" href="https://discord.com/users/1383585538363101215" target="_blank" rel="noopener noreferrer" data-cursor="go">
+              <span>Open my Discord</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <div class="pair">
+              <a class="ghost" id="openApp" href="discord://-/users/1383585538363101215">Open in the app</a>
+              <button type="button" class="ghost" data-copy="username">Copy username</button>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <section id="about" class="view" aria-labelledby="aboutTitle" hidden>
+      <div class="chart">
+        <div class="chart-head">
+          <h2 id="aboutTitle">About</h2>
+          <p>Each star holds a piece of me. Light them all.</p>
+          <b id="starCount">1 / 6</b>
+        </div>
+        <div class="map" id="map">
+          <svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <article class="reading" id="reading" aria-live="polite">
+        <h3 id="readTitle"></h3>
+        <p id="readText"></p>
+        <div id="readExtra"></div>
+        <button type="button" class="next" id="nextStar">Next star</button>
+      </article>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">This page needs JavaScript. Discord: 8r9e</p></noscript>
+</div>
+
+<div id="lantern" aria-hidden="true"></div>
+<div id="lids" aria-hidden="true"><div class="lid top"></div><div class="lid bottom"></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cursorRing" aria-hidden="true"><span></span></div>
+<div id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/living.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
